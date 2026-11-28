@@ -44,9 +44,10 @@ async function fromGitHub({ repo }) {
 async function fromPyPI({ pkg }) {
   const data = await getJson(`https://pypi.org/pypi/${pkg}/json`);
   const version = data.info.version;
-  const files = data.releases?.[version] ?? [];
-  const date = files.map((f) => f.upload_time_iso_8601).sort()[0];
-  if (!date) throw new NoRelease(`no files for ${pkg} ${version}`);
+  // `urls` lists the files of info.version. (`releases` is a deprecated key.)
+  const date = (data.urls ?? []).map((f) => f.upload_time_iso_8601).sort()[0];
+  // A plain Error, not NoRelease: an unexpected response keeps the previous line.
+  if (!date) throw new Error(`no files listed for ${pkg} ${version}`);
   return { version, date, url: `https://pypi.org/project/${pkg}/${version}/`, via: 'pypi' };
 }
 
@@ -84,10 +85,10 @@ const oldBlock = readme.slice(startAt + START.length, endAt);
 const previous = previousLines(oldBlock);
 
 const entries = [];
-for (const source of SOURCES) {
+for (const [order, source] of SOURCES.entries()) {
   try {
     const rel = await (source.type === 'github' ? fromGitHub(source) : fromPyPI(source));
-    entries.push({ date: rel.date, line: render(source, rel) });
+    entries.push({ date: rel.date.slice(0, 10), order, line: render(source, rel) });
     console.log(`ok    ${source.name} ${rel.version} (${rel.date.slice(0, 10)})`);
   } catch (err) {
     if (err instanceof NoRelease) {
@@ -96,7 +97,7 @@ for (const source of SOURCES) {
     }
     const kept = previous.get(source.name);
     console.warn(`warn  ${source.name}: ${err.message}${kept ? ' (keeping previous line)' : ''}`);
-    if (kept) entries.push({ date: kept.match(/<samp>([\d-]+)<\/samp>/)?.[1] ?? '', line: kept });
+    if (kept) entries.push({ date: kept.match(/<samp>([\d-]+)<\/samp>/)?.[1] ?? '', order, line: kept });
   }
 }
 
@@ -105,7 +106,9 @@ if (entries.length === 0) {
   process.exit(0);
 }
 
-entries.sort((a, b) => b.date.localeCompare(a.date));
+// Day precision for every entry (a kept line only knows its day), then the
+// fixed SOURCES order, so the block only changes when a release changes.
+entries.sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order);
 const block = `\n${entries.map((e) => e.line).join('<br>\n')}\n`;
 if (block === oldBlock) {
   console.log('Releases block is already up to date.');

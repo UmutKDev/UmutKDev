@@ -1,15 +1,15 @@
 
       <svg
-        width="440"
+        width="410"
         height="170"
-        viewBox="0 0 440 170"
+        viewBox="0 0 410 170"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
         aria-labelledby="descId"
       >
         <title id="titleId">public activity, Rank: B</title>
-        <desc id="descId">Total Commits  (last year) : 428, Total PRs: 82, Total PRs Merged: 74, Contributed to (last year): 1</desc>
+        <desc id="descId">Total Commits  (last year) : 428, Total PRs: 83, Total PRs Merged: 74, Contributed to (last year): 1</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 155.80338504632593;
+        stroke-dashoffset: 155.52583627452273;
       }
     }
   
@@ -117,7 +117,7 @@
           rx="12"
           height="99%"
           stroke="#3a3732"
-          width="439"
+          width="409"
           fill="#131210"
           stroke-opacity="1"
         />
@@ -173,7 +173,7 @@
         x="224.01"
         y="12.5"
         data-testid="prs"
-      >82</text>
+      >83</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">

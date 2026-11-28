@@ -18,8 +18,8 @@ concurrency:
 
 env:
   # Card options; colours mirror assets/tokens.json.
-  STATS: username=UmutKDev&show_icons=true&hide_rank=true&hide=stars,issues&show=prs_merged&custom_title=public%20activity&card_width=440&border_radius=12&disable_animations=true
-  LANGS: username=UmutKDev&layout=compact&langs_count=6&hide=html&custom_title=languages&card_width=440&border_radius=12&disable_animations=true
+  STATS: username=UmutKDev&show_icons=true&hide_rank=true&hide=stars,issues&show=prs_merged&custom_title=public%20activity&card_width=410&border_radius=12&disable_animations=true
+  LANGS: username=UmutKDev&layout=compact&langs_count=6&hide=html&custom_title=languages&card_width=410&border_radius=12&disable_animations=true
   DARK: bg_color=131210&border_color=3a3732&title_color=d8856a&text_color=ece7d9&icon_color=a8a097
   LIGHT: bg_color=efeae1&border_color=cfc7b9&title_color=9a4f37&text_color=1d1b17&icon_color=5c564c
 
@@ -30,7 +30,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Check out the branch tip, not the triggering commit, so a run that waited
+      # in the concurrency queue does not regenerate changes that already landed.
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
 
       - name: Refresh releases block
         run: node scripts/update-readme.mjs
@@ -89,7 +93,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore(profile): refresh releases and stats cards"
-          git push
+          # If main moved during the run, replay this commit on top. -X theirs keeps
+          # the freshly generated README and card hunks if they conflict.
+          git push || { git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push; }
 
   # GitHub disables scheduled workflows after 60 days without repository
   # activity. This re-enables the workflow through the API, with no dummy commits.
