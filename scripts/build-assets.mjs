@@ -96,6 +96,8 @@ function shape(text, { font, size, tracking = 0 }) {
   const width = x - tracking;
   return {
     width,
+    /** x of each character's start, plus the end of the line (length n + 1). */
+    stops: [...parts.map((p) => p.x), width],
     /** SVG path data with the text's baseline-left at (ox, oy). */
     d(ox, oy) {
       return parts
@@ -109,7 +111,7 @@ function shape(text, { font, size, tracking = 0 }) {
 function text(str, { x, y, fill, anchor = 'start', ...opts }) {
   const s = shape(str, opts);
   const ox = anchor === 'end' ? x - s.width : anchor === 'middle' ? x - s.width / 2 : x;
-  return { svg: `<path fill="${fill}" d="${s.d(ox, y)}"/>`, width: s.width, x: ox };
+  return { svg: `<path fill="${fill}" d="${s.d(ox, y)}"/>`, width: s.width, x: ox, stops: s.stops };
 }
 
 // ------------------------------------------------------------- contrast ---
@@ -138,9 +140,10 @@ function requireContrast(theme, fg, bg, min = 4.5) {
 
 // ----------------------------------------------------------------- hero ---
 
-// Two layouts: "wide" for desktop, "compact" for phones (README <picture> picks
-// it with a max-width media query). Text sizes are chosen so that, at the width
-// GitHub renders each one, the smallest text stays around 10px or more.
+// Two layouts. README.md's <picture> uses "compact" below GitHub's lg breakpoint
+// (max-width: 1011px, a viewport width): phones, and tablets where the profile
+// sidebar squeezes the README column to about 400-640px. "wide" is for the
+// desktop column (about 630-850px).
 const LAYOUTS = {
   wide: {
     W: 880, H: 300, BAR: 46, PAD: 44, barSize: 15,
@@ -180,23 +183,49 @@ function hero(themeName, layoutName) {
     if (part.x + part.width > W - PAD + 8) throw new Error(`Text overflows the ${layoutName} hero by ${r2(part.x + part.width - W + PAD)}px`);
   }
 
-  const steps = [...identity.tagline].length;
   const ts = L.tagline.size;
   const caret = { x: r2(PAD + tagline.width + ts * 0.22), y: r2(L.tagline.y - ts * 0.78), w: r2(ts * 0.48), h: r2(ts) };
-  const cover = { x: PAD - 2, y: r2(L.tagline.y - ts * 0.98), w: r2(tagline.width + ts * 0.22), h: r2(ts * 1.32) };
-  const travel = r2(tagline.width + ts * 0.22);
+
+  // Typewriter. The tagline is hidden by one cover cell per letter; cell k spans
+  // from letter k to the end of the line and repeats the backdrop (bg, glow,
+  // dots), so the stacked cells look exactly like the background. Cell k fades
+  // out when letter k is typed, so every frame ends on a whole letter. Cells are
+  // transparent by default: without CSS animation, or with reduced motion, the
+  // tagline is simply visible. Only opacity and translate are animated.
+  const DELAY = 0.7;
+  const DURATION = 1.7;
+  const { stops } = tagline;
+  const n = stops.length - 1;
+  const at = (k) => r2(DELAY + (DURATION * k) / n);
+  const top = r2(L.tagline.y - ts * 0.98);
+  const height = r2(ts * 1.32);
+  const right = r2(caret.x + caret.w + 2);
+  const cells = stops.slice(0, n).map((sx, k) => {
+    const x = r2(PAD + sx - (k === 0 ? 2 : 0));
+    const geo = `x="${x}" y="${top}" width="${r2(right - x)}" height="${height}"`;
+    return `<g class="cell c${k}"><rect ${geo} fill="${t.bg}"/><rect ${geo} fill="url(#glow)"/><rect ${geo} fill="url(#dots)" opacity="${themeName === 'dark' ? 0.22 : 0.28}" mask="url(#fadeMask)"/></g>`;
+  });
+  const cellDelays = stops.slice(0, n).map((_, k) => `.c${k}{animation-delay:${at(k + 1)}s}`).join('');
+  // Chrome can end an animation at progress 0.99999… instead of 1, which makes a
+  // steps() easing hold the previous frame forever. So cells fade with a 1ms
+  // linear easing, and the caret reaches its last stop before its animation ends.
+  const CARET_DURATION = DURATION + 0.2;
+  const caretFrames =
+    stops.map((sx, k) => `${r2(((DURATION * k) / n / CARET_DURATION) * 100)}%{transform:translateX(${r2(sx - tagline.width)}px)}`).join('') +
+    '100%{transform:translateX(0)}';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title desc">
 <title id="title">${identity.name}</title>
 <desc id="desc">${identity.prompt} ${identity.command}: ${identity.name}, full-stack developer at ThinkCut in Bursa, Türkiye. ${identity.tagline}</desc>
 <style>
-.cover{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0)}
+.cell{opacity:0}
 @media (prefers-reduced-motion:no-preference){
-.cover{animation:type 1.7s steps(${steps},end) .7s both}
-.caret{animation:caret 1.7s steps(${steps},end) .7s both,blink 1.1s steps(1,end) 2.6s 6}
+.cell{animation:off 1ms linear both}
+${cellDelays}
+.caret{animation:caret ${CARET_DURATION}s steps(1,end) ${DELAY}s both,blink 1.1s steps(1,end) ${r2(DELAY + DURATION + 0.2)}s 6}
 }
-@keyframes type{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@keyframes caret{from{transform:translateX(-${travel}px)}to{transform:translateX(0)}}
+@keyframes off{from{opacity:1}to{opacity:0}}
+@keyframes caret{${caretFrames}}
 @keyframes blink{50%{opacity:0}}
 </style>
 <defs>
@@ -219,7 +248,7 @@ ${command.svg}
 ${name.svg}
 ${roles.map((r) => r.svg).join('\n')}
 ${tagline.svg}
-<rect class="cover" x="${cover.x}" y="${cover.y}" width="${cover.w}" height="${cover.h}" fill="${t.bg}"/>
+${cells.join('\n')}
 <rect class="caret" x="${caret.x}" y="${caret.y}" width="${caret.w}" height="${caret.h}" rx="1.5" fill="${t.accent}"/>
 </g>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="13.5" fill="none" stroke="${t.lineStrong}"/>
