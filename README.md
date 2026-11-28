@@ -5,8 +5,8 @@
 
 <a href="https://umutk.me">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-compact-dark.svg">
-    <source media="(max-width: 600px)" srcset="./assets/hero-compact-light.svg">
+    <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="./assets/hero-compact-dark.svg">
+    <source media="(max-width: 1011px)" srcset="./assets/hero-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
     <img alt="~/umutk $ whoami: Umut Kızıloğlu, full-stack developer at ThinkCut in Bursa, Türkiye. Building the web in production." src="./assets/hero-light.svg" width="100%">
@@ -29,7 +29,7 @@
 
 I build full-stack web apps for HR and product teams, currently at **ThinkCut** in Bursa. Day to day that means
 reusable UI systems, clean API contracts, and performance squeezed out of SSR, caching and query plans, mostly
-with React, NestJS, PostgreSQL and Redis.
+with TypeScript, React, NestJS, PostgreSQL and Redis.
 
 Outside the day job I ship small products end to end: native macOS apps in Swift, network tooling in Go, and
 MCP servers in Python that put real data in front of LLMs.
@@ -60,9 +60,9 @@ A local MCP server for your own E-Nabız record, Türkiye's national personal he
 20 data areas. Health data stays read-only, SMS two-factor sign-in keeps a human in the loop, and appointment
 booking needs an explicit two-step confirmation.
 
-**[Storage](https://github.com/UmutKDev/zen-storage-frontend)** &nbsp;<samp>next.js · nestjs · aws</samp><br>
-Self-built cloud storage with passkey and TOTP sign-in, S3 behind CloudFront, real-time updates over
-WebSockets and an in-browser code editor. Next.js 16 on the front, NestJS 11 on the
+**[Storage](https://github.com/UmutKDev/zen-storage-frontend)** &nbsp;<samp>next.js · nestjs · s3</samp><br>
+Self-built cloud storage with passkey and TOTP sign-in, S3-compatible object storage, real-time updates
+over WebSockets and an in-browser code editor. Next.js 16 on the front, NestJS 11 on the
 [API](https://github.com/UmutKDev/zen-storage-backend).
 
 <sub>Most of the day job lives behind NDAs and prod auth walls.</sub>
@@ -72,6 +72,7 @@ WebSockets and an in-browser code editor. Next.js 16 on the front, NestJS 11 on 
 ### <samp>03 · payload</samp>
 
 ```yaml
+lang:  [typescript, swift, go, python]
 web:   [react, next.js, tailwind, radix]
 api:   [node.js, nestjs, rest, swagger]
 data:  [postgresql, redis, mongodb]
@@ -98,12 +99,12 @@ test:  [vitest, playwright, pytest]
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg">
-  <img alt="Public GitHub activity: commits, pull requests, merged pull requests and contributions" src="./profile/stats-light.svg" width="49%" align="top">
+  <img alt="Public GitHub activity: commits, pull requests, merged pull requests and contributions" src="./profile/stats-light.svg" width="410" align="top">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg">
-  <img alt="Most used languages across public repositories" src="./profile/top-langs-light.svg" width="49%" align="top">
+  <img alt="Most used languages across public repositories" src="./profile/top-langs-light.svg" width="410" align="top">
 </picture>
 
 <sub>Public repositories only. Regenerated daily by GitHub Actions.</sub>
