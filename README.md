@@ -1,25 +1,120 @@
-<h1 align="center">Hi 👋, I'm Umut Kızıloğlu</h1>
-<p align="center" style="text-align: center; font-size: 20px;">
-I'm 21 years old, I live in Bursa/Turkey.<br></p>
+<!--
+  Visuals are generated: edit assets/tokens.json, then run `npm run build:assets`.
+  The releases block and the cards in profile/ are refreshed daily by .github/workflows/profile.yml.
+-->
 
-<div>
-<h1 align="center">Contact</h1>
-</div>
+<a href="https://umutk.me">
+  <picture>
+    <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="./assets/hero-compact-dark.svg">
+    <source media="(max-width: 1011px)" srcset="./assets/hero-compact-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+    <img alt="~/umutk $ whoami: Umut Kızıloğlu, full-stack developer at ThinkCut in Bursa, Türkiye. Building the web in production." src="./assets/hero-light.svg" width="100%">
+  </picture>
+</a>
 
-<div align="center">
-    <a href="https://www.linkedin.com/in/umutkdev/" target="_blank"><img src="https://shields.io/badge/linkedin-blue.svg?&style=for-the-badge&logo=linkedin"></a>
-    <a href="https://discord.com/users/312962543591096322" target="_blank"><img src="https://shields.io/badge/Discord-111111.svg?&style=for-the-badge&logo=discord"></a>
-    <a href="https://instagram.com/umutk.js" target="_blank"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"></a>
-    <a href="https://github.com/UmutKDev" target="_blank"><img src="https://shields.io/badge/GitHub-111111.svg?&style=for-the-badge&logo=github"></a>
+<a href="https://umutk.me">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/status-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/status-light.svg">
+    <img alt="Available: open to remote or hybrid work" src="./assets/status-light.svg" height="30">
+  </picture>
+</a>
 
-<div>
-<h3 align="center">
-  Using technologies
-  </h3></div>
-<p align="center" style="display: flex; gap: 100px"> <a href="https://aws.amazon.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="aws" width="40" height="40"/> </a> <a href="https://azure.microsoft.com/en-in/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="azure" width="40" height="40"/> </a> <a href="https://www.chartjs.org" target="_blank" rel="noreferrer"> <img src="https://www.chartjs.org/media/logo-title.svg" alt="chartjs" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.docker.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/> </a> <a href="https://expressjs.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg" alt="express" width="40" height="40"/> </a> <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="figma" width="40" height="40"/> </a> <a href="https://firebase.google.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg" alt="firebase" width="40" height="40"/> </a> <a href="https://cloud.google.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="gcp" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://heroku.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/heroku/heroku-icon.svg" alt="heroku" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> <a href="https://nestjs.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-plain.svg" alt="nestjs" width="40" height="40"/> </a> <a href="https://nextjs.org/" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="nextjs" width="40" height="40"/> </a> <a href="https://nodejs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40"/> </a> <a href="https://www.postgresql.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://reactnative.dev/" target="_blank" rel="noreferrer"> <img src="https://reactnative.dev/img/header_logo.svg" alt="reactnative" width="40" height="40"/> </a> <a href="https://sass-lang.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg" alt="sass" width="40" height="40"/> </a> <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="tailwind" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> </p>
+[`umutk.me`](https://umutk.me) &nbsp;·&nbsp; [`linkedin`](https://www.linkedin.com/in/umutkdev/) &nbsp;·&nbsp; [`discord`](https://discord.com/users/312962543591096322)
 
+<br>
 
-<div align="center">
-<img align="left" width="45%" src="https://github-readme-stats.vercel.app/api?username=UmutKDev&theme=dark&hide_border=true">
-<img width="45%" align="right" src="https://github-readme-stats.vercel.app/api/top-langs/?username=UmutKDev&theme=dark&hide_border=true&layout=compact">
-</div>
+### <samp>01 · profile</samp>
+
+I build full-stack web apps for HR and product teams, currently at **ThinkCut** in Bursa. Day to day that means
+reusable UI systems, clean API contracts, and performance squeezed out of SSR, caching and query plans, mostly
+with TypeScript, React, NestJS, PostgreSQL and Redis.
+
+Outside the day job I ship small products end to end: native macOS apps in Swift, network tooling in Go, and
+MCP servers in Python that put real data in front of LLMs.
+
+> I lean toward boring, well-instrumented code: the kind that wakes up healthy on Monday morning.
+
+<br>
+
+### <samp>02 · artifacts</samp>
+
+**[Lanes](https://github.com/UmutKDev/Lanes)** &nbsp;<samp>swift · macos</samp><br>
+A menu-bar app for running several Claude accounts side by side, each with its own window, its own Claude Code
+sessions and rule-based `claude://` link routing. Ships as a signed DMG with Sparkle updates, a Homebrew cask
+and a Safari extension.<br>
+<sub>Unofficial. Not affiliated with Anthropic.</sub>
+
+**[Slipstream](https://github.com/UmutKDev/Slipstream)** &nbsp;<samp>go · macos · ios</samp><br>
+Gets around ISP SNI filtering and DNS poisoning without a VPN, using TLS record splitting, TCP segmentation and
+DNS over HTTPS. Per-ISP profiles and auto-probing pick the strategy; the iPhone build runs the same Go engine
+in a Packet Tunnel via gomobile.
+
+**[myanimelist-mcp](https://github.com/UmutKDev/myanimelist-mcp)** &nbsp;<samp>python · mcp · pypi</samp><br>
+An MCP server that turns your MyAnimeList lists, stats, rankings and seasons into 20 tools, plus an MCP Apps
+UI that renders interactive views right inside the chat. Try it with `uvx myanimelist-mcp`.
+
+**[enabiz-mcp](https://github.com/UmutKDev/enabiz-mcp)** &nbsp;<samp>python · mcp · pypi · ghcr</samp><br>
+A local MCP server for your own E-Nabız record, Türkiye's national personal health record: 47 tools across
+20 data areas. Health data stays read-only, SMS two-factor sign-in keeps a human in the loop, and appointment
+booking needs an explicit two-step confirmation.
+
+**[Storage](https://github.com/UmutKDev/zen-storage-frontend)** &nbsp;<samp>next.js · nestjs · s3</samp><br>
+Self-built cloud storage with passkey and TOTP sign-in, S3-compatible object storage, real-time updates
+over WebSockets and an in-browser code editor. Next.js 16 on the front, NestJS 11 on the
+[API](https://github.com/UmutKDev/zen-storage-backend).
+
+<sub>Most of the day job lives behind NDAs and prod auth walls.</sub>
+
+<br>
+
+### <samp>03 · payload</samp>
+
+```yaml
+lang:  [typescript, swift, go, python]
+web:   [react, next.js, tailwind, radix]
+api:   [node.js, nestjs, rest, swagger]
+data:  [postgresql, redis, mongodb]
+apple: [swift 6, swiftui, appkit]
+net:   [go, tls, doh, gomobile]
+ai:    [python, fastmcp, mcp apps]
+ship:  [docker, aws, vercel, actions]
+test:  [vitest, playwright, pytest]
+```
+
+<br>
+
+### <samp>04 · releases</samp>
+
+<!-- releases:start -->
+<samp>2026-07-18</samp> &nbsp; **[myanimelist-mcp](https://github.com/UmutKDev/myanimelist-mcp)** &nbsp; [`v0.5.1`](https://pypi.org/project/myanimelist-mcp/0.5.1/) <sub>pypi</sub><!-- r:myanimelist-mcp --><br>
+<samp>2026-07-15</samp> &nbsp; **[enabiz-mcp](https://github.com/UmutKDev/enabiz-mcp)** &nbsp; [`v0.3.0`](https://pypi.org/project/enabiz-mcp/0.3.0/) <sub>pypi</sub><!-- r:enabiz-mcp -->
+<!-- releases:end -->
+
+<details>
+<summary><samp>numbers</samp></summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg">
+  <img alt="Public GitHub activity: commits, pull requests, merged pull requests and contributions" src="./profile/stats-light.svg" width="410" align="top">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg">
+  <img alt="Most used languages across public repositories" src="./profile/top-langs-light.svg" width="410" align="top">
+</picture>
+
+<sub>Public repositories only. Regenerated daily by GitHub Actions.</sub>
+</details>
+
+<br>
+
+### <samp>05 · open channel</samp>
+
+Available for remote or hybrid work. The quickest way to reach me is [LinkedIn](https://www.linkedin.com/in/umutkdev/)
+or [Discord](https://discord.com/users/312962543591096322); everything else lives on [umutk.me](https://umutk.me).
+
+<p align="right"><samp>~/umutk $ exit</samp></p>
