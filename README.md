@@ -88,6 +88,8 @@ test:  [vitest, playwright, pytest]
 ### <samp>04 · releases</samp>
 
 <!-- releases:start -->
+<samp>2026-11-06</samp> &nbsp; **[Lanes](https://github.com/UmutKDev/Lanes)** &nbsp; [`v1.3.1-80`](https://github.com/UmutKDev/Lanes/releases/tag/v1.3.1-80) <sub>github</sub><!-- r:Lanes --><br>
+<samp>2026-11-03</samp> &nbsp; **[Slipstream](https://github.com/UmutKDev/Slipstream)** &nbsp; [`v0.2.0`](https://github.com/UmutKDev/Slipstream/releases/tag/v0.2.0) <sub>github</sub><!-- r:Slipstream --><br>
 <samp>2026-07-18</samp> &nbsp; **[myanimelist-mcp](https://github.com/UmutKDev/myanimelist-mcp)** &nbsp; [`v0.5.1`](https://pypi.org/project/myanimelist-mcp/0.5.1/) <sub>pypi</sub><!-- r:myanimelist-mcp --><br>
 <samp>2026-07-15</samp> &nbsp; **[enabiz-mcp](https://github.com/UmutKDev/enabiz-mcp)** &nbsp; [`v0.3.0`](https://pypi.org/project/enabiz-mcp/0.3.0/) <sub>pypi</sub><!-- r:enabiz-mcp -->
 <!-- releases:end -->
