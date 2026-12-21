@@ -8,8 +8,8 @@
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">public activity, Rank: B</title>
-        <desc id="descId">Total Commits  (last year) : 381, Total PRs: 83, Total PRs Merged: 75, Contributed to (last year): 1</desc>
+        <title id="titleId">public activity, Rank: B-</title>
+        <desc id="descId">Total Commits  (last year) : 356, Total PRs: 83, Total PRs Merged: 75, Contributed to (last year): 1</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 156.12212217106455;
+        stroke-dashoffset: 157.16752288927424;
       }
     }
   
@@ -158,7 +158,7 @@
         x="224.01"
         y="12.5"
         data-testid="commits"
-      >381</text>
+      >356</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
